@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #4facfe;
+      color: white;
+      margin-top: 50px;
+    }
+
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #00c6ff;
+      color: white;
+      cursor: pointer;
+    }
+
+    .weather-box {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌦 Weather App</h1>
+
+  <input type="text" id="city" placeholder="Enter city">
+  <button onclick="getWeather()">Check Weather</button>
+
+  <div class="weather-box" id="result"></div>
+
+  <script>
+    async function getWeather() {
+      const city = document.getElementById("city").value;
+      const apiKey = "YOUR_API_KEY"; // Replace this
+
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
+
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.cod === "404") {
+          document.getElementById("result").innerHTML = "City not found!";
+          return;
+        }
+
+        document.getElementById("result").innerHTML = `
+          <p>📍 ${data.name}</p>
+          <p>🌡 Temperature: ${data.main.temp}°C</p>
+          <p>🌥 Weather: ${data.weather[0].description}</p>
+        `;
+      } catch (error) {
+        document.getElementById("result").innerHTML = "Error fetching data!";
+      }
+    }
+  </script>
+
+</body>
+</html>
